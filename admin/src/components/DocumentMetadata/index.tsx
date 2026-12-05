@@ -1,9 +1,6 @@
 import { unstable_useDocument as useDocument, useQueryParams } from '@strapi/strapi/admin';
-import { Box, Divider, Flex, Grid, Typography } from '@strapi/design-system';
-import { Paperclip } from '@strapi/icons';
-import { FormattedMessage } from 'react-intl';
+import { Grid } from '@strapi/design-system';
 import { useFormatters } from '../../hooks/useFormatters';
-import { prefixKey } from '../../utils/prefixKey';
 
 import LastOpenedMetadataGuard from '../LastOpenedMetadataGuard';
 import MetadataRow from '../MetadataRow';
@@ -19,9 +16,9 @@ import type { CollectionType, ContentTypeUID, DocumentID } from '../../types';
 //
 
 /**
- * Renders a document metadata card showing various metadata about the given document.
+ * Renders various metadata about the given document, shown in the `DocumentMetadataPanel`.
  */
-const DocumentMetadataCard = ({
+const DocumentMetadata = ({
   collectionType,
   uid,
   documentId,
@@ -76,48 +73,35 @@ const DocumentMetadataCard = ({
     ? translate('created-by', { username: formattedCreatedByUsername })
     : null;
 
+  // Below the desktop breakpoint Strapi shows the side panels without a box, only 8px apart,
+  // while each title is 16px from its content.
+  // So we add a divider below the content there, with 16px of space on both sides, to separate the panels.
   return (
-    <Box
+    <Grid.Root
+      gap="8px"
+      gridCols={1}
       width="100%"
-      padding="16px"
-      background="neutral0"
-      hasRadius={true}
-      borderColor="neutral200"
+      paddingBottom={{ initial: 4, large: 0 }}
+      marginBottom={{ initial: 2, large: 0 }}
       borderStyle="solid"
-      borderWidth="1px"
+      borderWidth="0 0 1px 0"
+      borderColor={{ initial: 'neutral150', large: 'transparent' }}
     >
-      <Grid.Root gap="8px" gridCols={1}>
-        <Grid.Item direction="column" alignItems="stretch">
-          <Flex gap="8px" direction="row" alignItems="center" justifyContent="space-between">
-            <Typography variant="sigma" textColor="neutral600">
-              <FormattedMessage id={prefixKey('title')} />
-            </Typography>
-            <Paperclip fill="neutral600" style={{ marginRight: '4px' }} />
-          </Flex>
-          <Divider style={{ marginTop: '6px', marginBottom: '4px' }} />
-        </Grid.Item>
+      <LastOpenedMetadataGuard uid={uid} documentId={documentId} locale={locale} schema={schema} />
 
-        <LastOpenedMetadataGuard
-          uid={uid}
-          documentId={documentId}
-          locale={locale}
-          schema={schema}
-        />
+      <MetadataRow
+        title={translate('updated-at')}
+        line1={formattedUpdatedAt}
+        line2={formattedUpdatedBy ?? undefined}
+      />
 
-        <MetadataRow
-          title={translate('updated-at')}
-          line1={formattedUpdatedAt}
-          line2={formattedUpdatedBy ?? undefined}
-        />
-
-        <MetadataRow
-          title={translate('created-at')}
-          line1={formattedCreatedAt}
-          line2={formattedCreatedBy ?? undefined}
-        />
-      </Grid.Root>
-    </Box>
+      <MetadataRow
+        title={translate('created-at')}
+        line1={formattedCreatedAt}
+        line2={formattedCreatedBy ?? undefined}
+      />
+    </Grid.Root>
   );
 };
 
-export default DocumentMetadataCard;
+export default DocumentMetadata;

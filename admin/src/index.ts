@@ -1,46 +1,27 @@
 import { PLUGIN_ID } from './pluginId';
 import { Initializer } from './components/Initializer';
-import DocumentMetadataGuard from './components/DocumentMetadataGuard';
+import DocumentMetadataPanel from './components/DocumentMetadataPanel';
 
 import { type StrapiApp } from '@strapi/strapi/admin';
-
-/**
- * The view of the injection zone.
- *
- * - See also: https://docs.strapi.io/cms/plugins-development/admin-panel-api#using-predefined-injection-zones
- */
-const enum InjectionZoneView {
-  editView = 'editView',
-  listView = 'listView',
-}
-
-/**
- * The location of the injection zone.
- *
- * - Note: We're only using `editView` and therefore only specify the corresponding locations below.
- */
-const enum InjectionZoneLocation {
-  /** Sits at the top right of the edit view. */
-  informations = 'informations',
-  /** Sits between "Configure the view" and "Edit" buttons. */
-  rightLinks = 'right-links',
-}
+import type { ContentManagerPlugin } from '@strapi/content-manager/strapi-admin';
 
 export default {
   register(app: StrapiApp) {
-    app
-      .getPlugin('content-manager')
-      .injectComponent(InjectionZoneView.editView, InjectionZoneLocation.rightLinks, {
-        name: 'DocumentMetadataGuard',
-        Component: DocumentMetadataGuard,
-      });
-
     app.registerPlugin({
       id: PLUGIN_ID,
       initializer: Initializer,
       isReady: false,
       name: PLUGIN_ID,
     });
+  },
+
+  bootstrap(app: StrapiApp) {
+    // `app.getPlugin()` types `apis` as `unknown`,
+    // see https://docs.strapi.io/cms/plugins-development/content-manager-apis
+    const contentManagerAPIs = app.getPlugin('content-manager')
+      .apis as ContentManagerPlugin['config']['apis'];
+
+    contentManagerAPIs.addEditViewSidePanel([DocumentMetadataPanel]);
   },
 
   async registerTrads({ locales }: { locales: string[] }) {
