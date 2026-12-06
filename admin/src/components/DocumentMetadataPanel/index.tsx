@@ -55,6 +55,7 @@ const DocumentMetadataPanel: PanelComponent = ({ model, collectionType, document
         collectionType={collectionType}
         uid={model as ContentTypeUID}
         documentId={documentId as DocumentID}
+        document={document}
       />
     ),
   };
