@@ -1,6 +1,6 @@
 {
   "name": "strapi-plugin-document-metadata",
-  "version": "1.2.2",
+  "version": "1.2.3-beta.0",
   "description": "Displays entity metadata, with an option to include \"last opened\" details.",
   "keywords": [
     "strapi",
@@ -58,6 +58,7 @@
     "react-intl": "^7.1.14"
   },
   "devDependencies": {
+    "@strapi/content-manager": "^5.62.0",
     "@strapi/sdk-plugin": "^6.1.1",
     "@strapi/strapi": "^5.62.0",
     "@strapi/typescript-utils": "^5.31.0",
