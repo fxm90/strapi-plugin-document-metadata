@@ -61,7 +61,7 @@
   "devDependencies": {
     "@strapi/content-manager": "^5.66.0",
     "@strapi/sdk-plugin": "^6.1.1",
-    "@strapi/strapi": "^5.66.0",
+    "@strapi/strapi": "^5.67.0",
     "@strapi/typescript-utils": "^5.31.0",
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
